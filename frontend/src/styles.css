@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ tokens */
+@theme {
+  --color-ink: #1d1238;
+  --color-deep: #2c1a5e;
+  --color-indigo: #432a8c;
+  --color-violet: #6d45d9;
+  --color-lav: #b79cff;
+  --color-pale: #e9e1ff;
+  --color-paper: #fffaff;
+  --color-blue: #3f6bff;
+  --color-cyan: #55dff0;
+  --color-pink: #ff8fc7;
+  --color-peach: #ffb59a;
+  --color-butter: #ffe27a;
+  --color-mint: #7fe8b5;
+  --color-day: #d3c4ff;
+  --color-gold: #ffd3a6;
+  --color-rose: #ef8dba;
+  --color-dusk: #5b36b4;
+  --color-soft: #55477f;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: "Jersey 10", "Figtree Variable", sans-serif;
+  --px: 3px;
+}
+
+[data-accent="lavender"] { --accent: #c4adff; }
+[data-accent="violet"] { --accent: #a98bff; }
+[data-accent="blue"] { --accent: #8fa9ff; }
+[data-accent="cyan"] { --accent: #6fe5f3; }
+[data-accent="pink"] { --accent: #ff9fcf; }
+[data-accent="peach"] { --accent: #ffbfa7; }
+[data-accent="butter"] { --accent: #ffe27a; }
+[data-accent="mint"] { --accent: #8cecbd; }
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; background: var(--color-ink); }
+  body { font-family: var(--font-sans); font-size: 17px; line-height: 1.6; color: var(--color-ink); background: var(--color-pale); overflow-x: clip; }
+  h1, h2, h3, h4 { font-family: var(--font-pixel); font-weight: 400; line-height: 1; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  img { max-width: none; }
+  button, [role="button"], select, label[for] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 5px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-butter); }
+  ::selection { background: var(--color-butter); color: var(--color-ink); }
+  dialog { color: inherit; }
+}
+
+@layer components {
+  .pixelated { image-rendering: pixelated; }
+  .wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
+  @media (min-width: 640px) { .wrap { padding-inline: 36px; } }
+
+  /* Pixel frame: four hard offsets leave the corner pixel empty, like a 9-slice sprite. */
+  .frame {
+    --line: var(--color-ink);
+    --cast: rgb(29 18 56 / 0.26);
+    margin: var(--px);
+    box-shadow:
+      0 calc(var(--px) * -1) 0 var(--line), 0 var(--px) 0 var(--line),
+      calc(var(--px) * -1) 0 0 var(--line), var(--px) 0 0 var(--line),
+      var(--px) calc(var(--px) * 3) 0 var(--cast), calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--cast);
+  }
+  .frame-flat {
+    margin: var(--px);
+    box-shadow:
+      0 calc(var(--px) * -1) 0 var(--line, var(--color-ink)), 0 var(--px) 0 var(--line, var(--color-ink)),
+      calc(var(--px) * -1) 0 0 var(--line, var(--color-ink)), var(--px) 0 0 var(--line, var(--color-ink));
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 44px; padding: 6px 20px 8px; margin: var(--px);
+    font-family: var(--font-pixel); font-size: 23px; line-height: 1; text-align: center; text-decoration: none;
+    color: var(--color-ink); background: var(--face, var(--color-paper));
+    box-shadow:
+      0 calc(var(--px) * -1) 0 var(--edge, var(--color-ink)), 0 calc(var(--px) * 2) 0 var(--edge, var(--color-ink)),
+      calc(var(--px) * -1) 0 0 var(--edge, var(--color-ink)), var(--px) 0 0 var(--edge, var(--color-ink)),
+      inset 0 calc(var(--px) * -1) 0 rgb(29 18 56 / 0.2), inset 0 var(--px) 0 rgb(255 255 255 / 0.55);
+    transition: transform 90ms steps(2), box-shadow 90ms steps(2), background-color 120ms;
+  }
+  .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--face, var(--color-paper)) 78%, white); }
+  .btn:active:not(:disabled) {
+    transform: translateY(var(--px));
+    box-shadow:
+      0 calc(var(--px) * -1) 0 var(--edge, var(--color-ink)), 0 var(--px) 0 var(--edge, var(--color-ink)),
+      calc(var(--px) * -1) 0 0 var(--edge, var(--color-ink)), var(--px) 0 0 var(--edge, var(--color-ink)), inset 0 var(--px) 0 rgb(29 18 56 / 0.18);
+  }
+  .btn:disabled { opacity: 0.55; }
+  .btn-sm { min-height: 38px; padding: 4px 14px 6px; font-size: 20px; }
+
+  .night { --edge: var(--color-violet); }
+  .night .frame { --line: var(--color-violet); }
+
+  .titlebar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 5px 12px 7px; font-family: var(--font-pixel); font-size: 20px; line-height: 1.05;
+    background: var(--accent, var(--color-lav)); border-bottom: var(--px) solid var(--color-ink);
+  }
+  .chip { padding: 2px 9px; font-size: 14px; line-height: 1.5; font-weight: 550; background: var(--color-pale); }
+
+  .dissolve {
+    height: 72px; background: var(--to);
+    mask: url("/art/dither-mask.png") repeat-x bottom / 48px 72px; mask-mode: alpha; image-rendering: pixelated;
+  }
+
+  /* Hero illustration: four frames in one sheet */
+  .island {
+    width: 250px; height: 214px; zoom: var(--s, 3);
+    background: url("/art/hero-island.png") 0 0 / 1000px 214px no-repeat; image-rendering: pixelated;
+    animation: island-frames 0.8s steps(4) infinite;
+  }
+  .bob { animation: bob 6s ease-in-out infinite; }
+  .twinkle { animation: twinkle 3.2s steps(3) infinite; }
+  .drift { animation: drift var(--t, 90s) linear infinite alternate; }
+
+  .alien { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; will-change: transform; transition: opacity 0.3s; }
+  .alien-sprite { width: 28px; height: 30px; background: url("/art/alien.png") 0 0 / 252px 420px no-repeat; image-rendering: pixelated; transform-origin: 0 0; }
+}
+
+@keyframes island-frames { to { background-position-x: -1000px; } }
+@keyframes bob { 50% { transform: translateY(-12px); } }
+@keyframes twinkle { 50% { opacity: 0.15; } }
+@keyframes drift { to { transform: translateX(var(--by, 120px)); } }
+
+/* Project dialog */
+dialog.sheet { opacity: 0; transform: translateY(24px); transition: opacity 0.2s, transform 0.2s steps(5), overlay 0.2s allow-discrete, display 0.2s allow-discrete; }
+dialog.sheet[open] { opacity: 1; transform: none; }
+@starting-style { dialog.sheet[open] { opacity: 0; transform: translateY(24px); } }
+dialog.sheet::backdrop { background: rgb(29 18 56 / 0.72); }
+html:has(dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
